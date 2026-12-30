@@ -340,7 +340,18 @@ jobs:
 
           # C extensions that have a slow pure-Python fallback really loaded
           docker run --rm --platform linux/riscv64 --entrypoint python "$IMG" -c \
-            "import aiohttp, multidict, yarl, propcache, orjson, cryptography.hazmat.bindings._rust, ciso8601, lru, zeroconf, bcrypt, yaml, av, numpy, sqlalchemy.cyextension.collections; print('C extensions ok')"
+            "
+          import aiohttp, multidict, yarl, propcache, orjson, cryptography.hazmat.bindings._rust
+          import ciso8601, lru, zeroconf, bcrypt, yaml, av, numpy
+          from sqlalchemy import __version__ as sqlalchemy_version
+
+          if sqlalchemy_version.startswith('2.0.'):
+              from sqlalchemy.util._has_cy import HAS_CYEXTENSION, _CYEXTENSION_MSG
+          else:
+              from sqlalchemy.util._has_cython import HAS_CYEXTENSION, _CYEXTENSION_MSG
+          assert HAS_CYEXTENSION, _CYEXTENSION_MSG
+          print('C extensions ok')
+          "
 
           # Home Assistant checks the installed version of every manifest
           # requirement against its pin at runtime; a mismatch makes it try to

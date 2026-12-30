@@ -181,7 +181,7 @@ RUN --mount=type=cache,target=/var/cache/apt,sharing=locked \
         liblcms2-dev libopenjp2-7-dev \
         libpq-dev libmariadb-dev \
         libudev-dev libusb-1.0-0-dev libdbus-1-dev libglib2.0-dev libgpiod-dev \
-        libxml2-dev libxslt1-dev libsodium-dev
+        libxml2-dev libxslt1-dev libsodium-dev libgeos-dev
 
 # FFmpeg 8 headers, libraries and pkg-config files for PyAV (deliberately no
 # libav*-dev from Debian: PyAV must not find the 7.1 headers).
@@ -337,7 +337,7 @@ RUN --mount=type=cache,target=/var/cache/apt,sharing=locked \
         bash ca-certificates curl git grep jq tzdata xz-utils \
         bluez libbluetooth3 libconfuse2 libudev1 libusb-1.0-0 hwdata \
         iperf3 libftdi1-2 libgpiod3 libpulse0 libasound2-plugins libturbojpeg0 libzbar0t64 \
-        libmariadb3 libpq5 libssl3t64 libffi8 zlib1g \
+        libmariadb3 libpq5 libssl3t64 libffi8 zlib1g libgeos-c1t64 \
         libjpeg62-turbo libtiff6 libwebp7 libwebpmux3 libfreetype6 liblcms2-2 libopenjp2-7 libxml2 libxslt1.1 libsodium23 \
         libx264-164 libvpx9 libopus0 libmp3lame0 libvorbis0a libvorbisenc2 libdav1d7 \
         net-tools nmap openssh-client pianobar libpopt0 socat ssocr
